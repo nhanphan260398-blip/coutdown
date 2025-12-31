@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<title>Happy New Year 2026</title>
+
+<style>
+/* ===== RESET ===== */
+html, body{
+  width:100%;
+  height:100%;
+  margin:0;
+  font-family: Arial, Helvetica, sans-serif;
+}
+
+/* ===== BACKGROUND ===== */
+body{
+  background: url("AZH.jpg") no-repeat center center fixed;
+  background-size: cover;
+}
+
+/* ===== OVERLAY ===== */
+.overlay{
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.35);
+  z-index: 0;
+}
+
+/* ===== CENTER WRAPPER ===== */
+.center{
+  position: relative;
+  z-index: 1;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+}
+
+/* ===== COUNTDOWN BOX ===== */
+#scg-nyc-wrapper{
+  color: #000;
+  font-size: 120px;
+  text-align: center;
+  padding: 25px 30px;
+  background: rgba(255,255,255,0.75);
+  border-radius: 18px;
+  box-shadow: 0 10px 40px rgba(0,0,0,0.3);
+}
+
+#scg-nyc-msg{
+  font-size: 48px;
+  margin-bottom: 20px;
+  font-weight: bold;
+}
+
+/* ===== DIGITS ===== */
+.scg-nyc-digits-wrapper{
+  display: inline-block;
+  vertical-align: bottom;
+}
+
+.scg-nyc-digits-type{
+  font-size: 26px;
+  margin-bottom: 8px;
+}
+
+.scg-nyc-digit > span{
+  background: #fff;
+  border: 1px solid rgba(0,0,0,0.15);
+  border-radius: 6px;
+  box-shadow: 1px 1px 3px rgba(0,0,0,0.2);
+  display: inline-block;
+  padding: 5px 10px;
+  margin: 0 2px;
+}
+
+/* ===== SEPARATOR ===== */
+.scg-nyc-sep{
+  padding: 10px 6px;
+  font-size: 80px;
+  animation: blink 1s infinite;
+}
+
+@keyframes blink{
+  0%,100%{opacity:1}
+  50%{opacity:0}
+}
+
+/* ===== RESPONSIVE ===== */
+@media (max-width: 768px){
+  #scg-nyc-wrapper{font-size:70px}
+  #scg-nyc-msg{font-size:32px}
+}
+</style>
+</head>
+
+<body>
+
+<div class="overlay"></div>
+
+<div class="center">
+  <div id="scg-nyc-wrapper">
+    <div id="scg-nyc-msg">Happy New Year</div>
+
+    <div class="scg-nyc-digits-wrapper">
+      <div class="scg-nyc-digits-type">Days</div>
+      <div class="scg-nyc-digit" id="scg-clock-days"></div>
+    </div>
+
+    <span class="scg-nyc-sep">:</span>
+
+    <div class="scg-nyc-digits-wrapper">
+      <div class="scg-nyc-digits-type">Hours</div>
+      <div class="scg-nyc-digit" id="scg-clock-hr"></div>
+    </div>
+
+    <span class="scg-nyc-sep">:</span>
+
+    <div class="scg-nyc-digits-wrapper">
+      <div class="scg-nyc-digits-type">Minutes</div>
+      <div class="scg-nyc-digit" id="scg-clock-mins"></div>
+    </div>
+
+    <span class="scg-nyc-sep">:</span>
+
+    <div class="scg-nyc-digits-wrapper">
+      <div class="scg-nyc-digits-type">Seconds</div>
+      <div class="scg-nyc-digit" id="scg-clock-secs"></div>
+    </div>
+
+  </div>
+</div>
+
+<script>
+function startTimer(){
+  var target = new Date("January 1, 2026 00:00:00").getTime();
+
+  function tick(){
+    var now = new Date().getTime();
+    var diff = target - now;
+
+    if(diff <= 0){
+      document.getElementById("scg-nyc-msg").innerHTML =
+        "🎆 Happy New Year 2026 🎆";
+      return;
+    }
+
+    var d = Math.floor(diff / 86400000);
+    var h = Math.floor(diff / 3600000) % 24;
+    var m = Math.floor(diff / 60000) % 60;
+    var s = Math.floor(diff / 1000) % 60;
+
+    document.getElementById("scg-clock-days").innerHTML = wrap(d,3);
+    document.getElementById("scg-clock-hr").innerHTML   = wrap(h,2);
+    document.getElementById("scg-clock-mins").innerHTML = wrap(m,2);
+    document.getElementById("scg-clock-secs").innerHTML = wrap(s,2);
+
+    setTimeout(tick,1000);
+  }
+  tick();
+}
+
+function wrap(num,len){
+  return num.toString().padStart(len,"0")
+    .replace(/\d/g,"<span>$&</span>");
+}
+
+startTimer();
+</script>
+
+</body>
+</html>
